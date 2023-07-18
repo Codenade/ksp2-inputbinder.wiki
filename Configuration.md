@@ -1,5 +1,5 @@
 ## `input.json`
-Inputbinder saves all binding configuration in `Kerbal Space Program 2\GameData\Mods\inputbinder\input.json`.  
+Inputbinder saves all binding configuration in `Kerbal Space Program 2\BepInEx\plugins\inputbinder\input.json`.  
 The configuration file is created upon clicking the "Save" button in the UI.  
 Although most configuration can be done using the in-game UI, there are reasons for looking at this file:
 
@@ -12,7 +12,7 @@ If you want to change your configuration while playing to, for instance, switch 
 The changed configuration can then be loaded through the UI using the "Load" button in the title bar.
 
 ## `game_actions_to_add.txt`
-This file can be created in order to add `InputAction`s from the game that are not included by default in this mod.  
+This file can be created inside `BepInEx/plugins/ksp2-inputbinder` in order to add `InputAction`s from the game that are not included by default in this mod.  
 _Keep in mind that they have not been tested and may not work correctly._
 
 The layout of this file should be newline-seperated values, meaning each line is its own entry.  
