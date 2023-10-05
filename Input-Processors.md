@@ -4,8 +4,11 @@ The UI of this mod allows you to add or remove processors using the "Modifiers" 
 
 ## List of processors
 
-* ### AxisDeadzone
+* ### Axis deadzone
   See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#axis-deadzone
+
+* ### Stick deadzone
+  https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#stick-deadzone
 
 * ### Clamp
   See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#clamp
@@ -13,11 +16,20 @@ The UI of this mod allows you to add or remove processors using the "Modifiers" 
 * ### Invert
   See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#invert
 
+* ### Invert Vector 2
+  See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#invert-vector-2
+
 * ### Normalize
   See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#normalize
 
+* ### Normalize Vector 2
+  See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#normalize-vector-2
+
 * ### Scale
   See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#scale
+
+* ### Scale Vector 2
+  See https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Processors.html#scale-vector-2
 
 * ### Map
   ___Custom processor___  
