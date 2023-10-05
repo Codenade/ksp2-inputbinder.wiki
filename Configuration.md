@@ -1,43 +1,106 @@
-## `input.json`
-Inputbinder saves all binding configuration in `Kerbal Space Program 2\BepInEx\plugins\inputbinder\input.json`.  
-The configuration file is created upon clicking the "Save" button in the UI.  
-Although most configuration can be done using the in-game UI, there are reasons for looking at this file:
+## Where are my input profiles stored?
+Inputbinder saves all binding configuration in `Kerbal Space Program 2\BepInEx\config\inputbinder\`.  
+Here your saved profiles are stored as `<profile name>.json`.  
 
-### Resetting the configuration to default
-In order to return to the game's default configuration, you can delete `input.json` and restart the game.  
-After restarting, all bindings will return to their default settings.
+The file `Kerbal Space Program 2/BepInEx/config/inputbinder/defaultprofile.txt` contains the name of the profile to be loaded at startup.
 
-### Changing input "profiles"
-If you want to change your configuration while playing to, for instance, switch from a rocket to an airplane input configuration, you could save multiple configuration files with different names and replace `input.json`.  
-The changed configuration can then be loaded through the UI using the "Load" button in the title bar.
+## Main configuration file
+_`Kerbal Space Program 2/BepInEx/config/inputbinder/inputbinder.cfg`_
 
-## `game_actions_to_add.txt`
-This file can be created inside `BepInEx/plugins/ksp2-inputbinder` in order to add `InputAction`s from the game that are not included by default in this mod.  
-_Keep in mind that they have not been tested and may not work correctly._
+### Adjusting slider range
+These settings allow you to customize the range of values that can be set to an [Input Processor](https://github.com/Codenade/ksp2-inputbinder/wiki/Input-Processors) numeric variables using the slider. They can always be set to a value outside this range using the input field below the slider.
 
-The layout of this file should be newline-seperated values, meaning each line is its own entry.  
-The entries consist of two parts separated by a `.`.  
-If you were to add the Throttle Delta control, the entry would be: `Flight.ThrottleDelta`
+#### SliderMin
+_value type: number_  
+The lower end of the settable range.
 
-__Technical details__: Internally, the mod prepends `KSP.Game.GameManager.Instance.Game.Input.` to the entry and tries to find the associated `InputAction`.
+#### SliderMax
+_value type: number_  
+The upper end of the settable range.
+
+### Automatically add Input Processors after rebinding
+Let Inputbinder take the burden of adding deadzones or adding scale processors off your hands using this feature!
+
+#### When\<assigned control type\>MappedTo\<expected control type\>
+_value type: text_
+
+When rebinding, if the control type of the assigned control matches \<assigned control type\> and the expected control type for the binding this control has been bound to matches \<expected control type\>, then the value of the configuration variable is added to the binding as a [processor](https://github.com/Codenade/ksp2-inputbinder/wiki/Input-Processors).
+
+##### Usage
+
+`When<assigned control type>MappedTo<expected control type>="<processors>"`
+
+Replace \<assigned control type\> and \<expected control type\> with one of the [available control types](#available-control-types).  
+Replace \<processors\> with the desired processors as seen in the Inputbinder GUI. The enclosing `""` are required.
+
+![gui-main-processors](https://github.com/Codenade/ksp2-inputbinder/assets/19842648/8f9df3cb-a9f4-4842-80d3-65eb7e6da5ea)
+
+##### Available control types
+* `Axis`
+* `Button`
+* `Key`
+* `Vector2`
+* `Delta`
+* `Stick`
+* `Dpad`
+* `*` -> matches every control type
+* `Any` -> matches every control type
+
+### Example configuration file
+
+```ini
+[main]
+SliderMin=-2.5
+SliderMax=2.5
+
+[auto-add-processors]
+WhenButtonMappedToAxis="Scale(factor=15)"
+WhenAxisMappedToAxis="AxisDeadzone(min=0.1,max=0.9)"
+```
+
+## Importing actions from the game
+
+Because scrolling through a complete list of [all](#all-available-actions) [actions](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/Actions.html) in the game would be very cumbersome only a small selection of them is available by default.  
+You can add them as nescessary by following the explaination below.
+
+First: Create and open a text file: `Kerbal Space Program 2/BepInEx/config/inputbinder/game_actions_to_add.txt`
+
+Every line written to this file represents one action to be added. All actions that can be added are listed [here](#all-available-actions).
+
+### Syntax
+
+Portions enclosed in `[]` are optional.
+
+`Action[#Setup]`
+
+`Action`: Identifier of the action to be added - one of [these](#all-available-actions)  
+`Setup`: Defines how the mod should lay out the bindings in this action. A list of possible values is available [here](#all-available-layouts)
+
 
 ### Example
-This example shows how this could look. Note that not adding actions to this file that are already included in the mod will not change anything.
 
 ```
 Flight.toggleCameraZoom
-Global.ConfirmDialogue
-Global.ExpandTooltip
-Global.FreezeTooltip
-Global.MenuGoBack
-Global.OpenContextPanel
+Global.OpenContextPanel#DoButtonSetup
+EVA.RotateYaw#DoAxisSetup
+EVA.MoveLeftRight#DoAxis1C1NSetup
+EVA.MoveFrontBack#DoAxis2C1NSetup
+MapView.cameraRotate#DoVector2dSetup
 ```
 
-### Possible entries
+### All available actions
+
+#### Audio
 
 * `Audio.MuteGame`
 * `Audio.MuteMusic`
+
+#### ConsoleToolbox
+
 * `ConsoleToolbox.Hide`
+
+#### Cursor
+
 * `Cursor.LeftClick`
 * `Cursor.LeftClickGamepad`
 * `Cursor.LeftDoubleTap`
@@ -47,6 +110,9 @@ Global.OpenContextPanel
 * `Cursor.MiddleDoubleTap`
 * `Cursor.RightClick`
 * `Cursor.RightDoubleTap`
+
+#### EVA
+
 * `EVA.Jump`
 * `EVA.MoveFrontBack`
 * `EVA.MoveLeftRight`
@@ -56,6 +122,9 @@ Global.OpenContextPanel
 * `EVA.RotateRoll`
 * `EVA.RotateYaw`
 * `EVA.Run`
+
+#### Flight
+
 * `Flight.ActiveFuncitonMenu`
 * `Flight.ActiveSASLastUse`
 * `Flight.CameraFineMovement`
@@ -111,6 +180,9 @@ Global.OpenContextPanel
 * `Flight.WheelSteer`
 * `Flight.WheelThrottle`
 * `Flight.Yaw`
+
+#### Global
+
 * `Global.ConfirmDialogue`
 * `Global.ExpandTooltip`
 * `Global.FreezeTooltip`
@@ -132,8 +204,14 @@ Global.OpenContextPanel
 * `Global.TogglePartsManager`
 * `Global.TogglePauseMenu`
 * `Global.ToggleUIVisibility`
+
+#### KSC
+
 * `KSC.CameraZoom`
 * `KSC.ShowMap`
+
+#### MapView
+
 * `MapView.altKeyModifier`
 * `MapView.cameraMoveXY`
 * `MapView.cameraRotate`
@@ -150,6 +228,9 @@ Global.OpenContextPanel
 * `MapView.nextMapItem`
 * `MapView.previousMapItem`
 * `MapView.resetCamera`
+
+#### Navigation
+
 * `Navigation_Move_DPad.MoveDown`
 * `Navigation_Move_DPad.MoveLeft`
 * `Navigation_Move_DPad.MoveRight`
@@ -165,11 +246,9 @@ Global.OpenContextPanel
 * `Navigation_Slider.Value`
 * `Navigation_Submit.HoldSubmit`
 * `Navigation_Submit.Submit`
-* `RD.cameraDragMouse`
-* `RD.cameraMovement`
-* `RD.cameraZoom`
-* `RD.expandPartInfoTooltip`
-* `RD.mousePosition`
+
+#### VAB
+
 * `VAB.addFavorite`
 * `VAB.blueprintModeGamepad`
 * `VAB.cameraFastModifier`
@@ -218,3 +297,25 @@ Global.OpenContextPanel
 * `VAB.tooltipPageDown`
 * `VAB.tooltipPageUp`
 * `VAB.undo`
+
+### All available layouts
+
+#### `DoButtonSetup`
+
+  ![do-button-setup](https://github.com/Codenade/ksp2-inputbinder/assets/19842648/fa8ec748-f0a8-411b-a2b3-9ef1b6ee650d)
+
+#### `DoAxisSetup`
+
+  ![do-axis-setup](https://github.com/Codenade/ksp2-inputbinder/assets/19842648/adb76195-727e-4e26-bfce-8ced85f4583a)
+
+#### `DoAxis1C1NSetup`
+
+  ![do-axis-1c1n-setup](https://github.com/Codenade/ksp2-inputbinder/assets/19842648/90f8913d-23d0-44ac-b661-d1ca20d9bd1b)
+
+#### `DoAxis2C1NSetup`
+
+  ![do-axis-2c1n-setup](https://github.com/Codenade/ksp2-inputbinder/assets/19842648/db0b9c32-2467-4108-a456-4065a09ad081)
+
+#### `DoAxis2dSetup`
+
+  ![do-vector2d-setup](https://github.com/Codenade/ksp2-inputbinder/assets/19842648/d411d8e0-ded3-4ede-98c6-919bb86eb006)
