@@ -203,6 +203,7 @@ MapView.cameraRotate#DoVector2dSetup
 * `Global.ToggleInGameMPWindow`
 * `Global.TogglePartsManager`
 * `Global.TogglePauseMenu`
+* `Global.TogglePlayerCheatMenu`
 * `Global.ToggleUIVisibility`
 
 #### KSC
@@ -246,6 +247,15 @@ MapView.cameraRotate#DoVector2dSetup
 * `Navigation_Slider.Value`
 * `Navigation_Submit.HoldSubmit`
 * `Navigation_Submit.Submit`
+
+#### R&D
+
+* `RD.cameraDragMouse`
+* `RD.cameraMovement`
+* `RD.cameraZoom`
+* `RD.expandPartInfoTooltip`
+* `RD.mousePosition`
+* `RD.ScrollTechTree`
 
 #### VAB
 
