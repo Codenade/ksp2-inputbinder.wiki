@@ -1,6 +1,6 @@
 Input processors are functions that can be applied to the values of inputs. For instance: You might want to combat stick drift by applying a AxisDeadzone processor to your Joystick or you may want to adjust the sensitivity of an axis using a Scale processor.
 
-The UI of this mod allows you to add or remove processors using the "Modifiers" button.
+The UI of this mod allows you to add or remove processors using the "Processors" button.
 
 ## List of processors
 
