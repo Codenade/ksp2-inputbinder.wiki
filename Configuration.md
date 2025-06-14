@@ -8,7 +8,9 @@ The file `Kerbal Space Program 2/BepInEx/config/inputbinder/defaultprofile.txt` 
 _`Kerbal Space Program 2/BepInEx/config/inputbinder/inputbinder.cfg`_
 
 ### Adjusting slider range
-These settings allow you to customize the range of values that can be set to an [Input Processor](https://github.com/Codenade/ksp2-inputbinder/wiki/Input-Processors) numeric variables using the slider. They can always be set to a value outside this range using the input field below the slider.
+These settings allow you to customize the range of values that can be set to an [Input Processor](https://github.com/Codenade/ksp2-inputbinder/wiki/Input-Processors) numeric variables using the slider.
+> [!TIP]
+> They can always be set to a value outside this range using the input field below the slider.
 
 #### SliderMin
 _value type: number_  
